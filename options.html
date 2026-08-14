@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Reading Highlight — Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <span class="logo"></span>
+      <div>
+        <h1>Smart Reading Highlight</h1>
+        <p>Options &amp; settings</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card controls-card">
+        <h2>Settings</h2>
+
+        <div class="row">
+          <div>
+            <label for="enabled">Enable Smart Reading Highlight</label>
+            <p class="hint">Turns the visual reading hierarchy on and off for every page.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enabled" checked>
+            <span class="track"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="emphasizeRegular">De-emphasize regular words</label>
+            <p class="hint">Ordinary content words keep full opacity when off; filler words stay reduced.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="emphasizeRegular" checked>
+            <span class="track"></span>
+          </label>
+        </div>
+
+        <div class="row column">
+          <div>
+            <label for="fillerOpacity">Filler word opacity <span id="fillerValue" class="value">30%</span></label>
+            <p class="hint">How faint grammatical words like <em>the</em>, <em>and</em>, <em>of</em>, <em>it</em> become.</p>
+          </div>
+          <input type="range" id="fillerOpacity" min="10" max="60" step="1" value="30">
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="emphasizeImportant">Emphasize important words</label>
+            <p class="hint">Adds a subtle highlight behind keywords, names and numbers.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="emphasizeImportant" checked>
+            <span class="track"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="boldImportant">Bold important words</label>
+            <p class="hint">Gives key words a slightly stronger weight.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="boldImportant" checked>
+            <span class="track"></span>
+          </label>
+        </div>
+
+        <div class="row column">
+          <label>Highlight color</label>
+          <div class="swatches" id="swatches">
+            <button type="button" class="swatch" data-color="#ffd54f" style="--sw:#ffd54f" aria-label="Amber"></button>
+            <button type="button" class="swatch" data-color="#90caf9" style="--sw:#90caf9" aria-label="Blue"></button>
+            <button type="button" class="swatch" data-color="#a5d6a7" style="--sw:#a5d6a7" aria-label="Green"></button>
+            <button type="button" class="swatch" data-color="#f48fb1" style="--sw:#f48fb1" aria-label="Pink"></button>
+            <button type="button" class="swatch" data-color="#ce93d8" style="--sw:#ce93d8" aria-label="Purple"></button>
+            <button type="button" class="swatch" data-color="#ffab91" style="--sw:#ffab91" aria-label="Coral"></button>
+            <label class="custom-color" title="Custom color">
+              <input type="color" id="colorPicker" value="#ffd54f" aria-label="Custom highlight color">
+            </label>
+          </div>
+        </div>
+
+        <div class="row column">
+          <label>Reading mode intensity</label>
+          <div class="segmented" id="intensity">
+            <button type="button" data-intensity="gentle">Gentle</button>
+            <button type="button" data-intensity="balanced" class="active">Balanced</button>
+            <button type="button" data-intensity="strong">Strong</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="reset" class="ghost">Reset settings</button>
+        </div>
+      </section>
+
+      <div class="side">
+        <section class="card">
+          <h2>Live preview</h2>
+          <p id="preview" class="preview">
+            The Smart Reading Highlight browser extension automatically identifies important concepts
+            in JavaScript, algorithms and data structures, while common grammatical words like the,
+            and, of or it appear fainter, so you can scan meaningful information faster.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Reading levels</h2>
+          <ul class="legend">
+            <li><span class="sample important">Important</span> — names, numbers, keywords</li>
+            <li><span class="sample normal">Regular</span> — meaningful content words</li>
+            <li><span class="sample filler">Filler</span> — grammar &amp; function words</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Privacy</h2>
+          <p class="hint">All text analysis happens locally in your browser. Nothing is sent to any server.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="utils/settings.js"></script>
+  <script src="utils/tokenizer.js"></script>
+  <script src="utils/wordClassifier.js"></script>
+  <script src="utils/textProcessor.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

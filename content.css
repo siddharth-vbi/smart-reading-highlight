@@ -1,0 +1,36 @@
+:root {
+  --srh-normal-opacity: 1;
+  --srh-filler-opacity: 1;
+  --srh-highlight-bg: rgba(255, 213, 79, 0.42);
+}
+
+.srh-w {
+  display: inline;
+  transition: opacity 140ms ease-out;
+}
+
+.srh-w.srh-norm {
+  opacity: var(--srh-normal-opacity);
+}
+
+.srh-w.srh-fill {
+  opacity: var(--srh-filler-opacity);
+}
+
+.srh-w.srh-bold {
+  font-weight: 600;
+}
+
+.srh-w.srh-emph {
+  background-color: var(--srh-highlight-bg);
+  border-radius: 3px;
+  padding: 0 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srh-w {
+    transition: none;
+  }
+}

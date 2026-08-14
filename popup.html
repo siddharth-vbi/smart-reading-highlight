@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Reading Highlight</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo"></span>
+    <div class="titles">
+      <h1>Smart Reading Highlight</h1>
+      <p id="status" class="status">Loading…</p>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="enabled" checked>
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <main id="controls">
+    <section class="group">
+      <div class="row">
+        <label for="emphasizeRegular">De-emphasize regular words</label>
+        <label class="switch small">
+          <input type="checkbox" id="emphasizeRegular" checked>
+          <span class="track"></span>
+        </label>
+      </div>
+      <p class="hint">Content words keep full opacity when off; filler words stay reduced.</p>
+    </section>
+
+    <section class="group">
+      <div class="row">
+        <label for="fillerOpacity">Filler word opacity <span id="fillerValue" class="value">30%</span></label>
+      </div>
+      <input type="range" id="fillerOpacity" min="10" max="60" step="1" value="30">
+      <div class="scale"><span>fainter</span><span>clearer</span></div>
+    </section>
+
+    <section class="group">
+      <div class="row">
+        <label for="emphasizeImportant">Emphasize important words</label>
+        <label class="switch small">
+          <input type="checkbox" id="emphasizeImportant" checked>
+          <span class="track"></span>
+        </label>
+      </div>
+      <div class="row">
+        <label for="boldImportant">Bold important words</label>
+        <label class="switch small">
+          <input type="checkbox" id="boldImportant" checked>
+          <span class="track"></span>
+        </label>
+      </div>
+      <div class="row swatch-row">
+        <label>Highlight color</label>
+        <div class="swatches" id="swatches">
+          <button type="button" class="swatch" data-color="#ffd54f" style="--sw:#ffd54f" aria-label="Amber"></button>
+          <button type="button" class="swatch" data-color="#90caf9" style="--sw:#90caf9" aria-label="Blue"></button>
+          <button type="button" class="swatch" data-color="#a5d6a7" style="--sw:#a5d6a7" aria-label="Green"></button>
+          <button type="button" class="swatch" data-color="#f48fb1" style="--sw:#f48fb1" aria-label="Pink"></button>
+          <button type="button" class="swatch" data-color="#ce93d8" style="--sw:#ce93d8" aria-label="Purple"></button>
+          <button type="button" class="swatch" data-color="#ffab91" style="--sw:#ffab91" aria-label="Coral"></button>
+          <label class="custom-color" title="Custom color">
+            <input type="color" id="colorPicker" value="#ffd54f" aria-label="Custom highlight color">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="row"><label>Reading mode intensity</label></div>
+      <div class="segmented" id="intensity">
+        <button type="button" data-intensity="gentle">Gentle</button>
+        <button type="button" data-intensity="balanced" class="active">Balanced</button>
+        <button type="button" data-intensity="strong">Strong</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <button type="button" id="reset" class="ghost">Reset settings</button>
+    <button type="button" id="openOptions" class="link">Full options…</button>
+  </footer>
+
+  <script src="utils/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
