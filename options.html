@@ -72,6 +72,25 @@
           </label>
         </div>
 
+        <div class="row">
+          <div>
+            <label for="boldStarts">Bold word beginnings</label>
+            <p class="hint">Bolds the first letters of each word so your brain completes the rest while reading.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="boldStarts">
+            <span class="track"></span>
+          </label>
+        </div>
+
+        <div class="row column">
+          <div>
+            <label for="startBoldRatio">Bold share per word <span id="startBoldValue" class="value">40%</span></label>
+            <p class="hint">Bolds the leading letters of each word proportionally to its length, so longer words keep a steady reading flow.</p>
+          </div>
+          <input type="range" id="startBoldRatio" min="20" max="60" step="5" value="40">
+        </div>
+
         <div class="row column">
           <label>Highlight color</label>
           <div class="swatches" id="swatches">

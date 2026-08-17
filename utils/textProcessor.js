@@ -82,6 +82,14 @@ SRH.TextProcessor = (function () {
     return word.length >= 2 && STARTS_UPPER.test(word.charAt(0));
   };
 
+  TextProcessor.prototype.bionicCount = function (len, ratio) {
+    if (len <= 0) return 0;
+    if (len === 1) return 1;
+    var count = Math.max(1, Math.round(len * ratio));
+    if (count >= len) count = len - 1;
+    return count;
+  };
+
   TextProcessor.prototype.nextTokenCapitalized = function (tokens, index) {
     for (var i = index + 1; i < tokens.length; i++) {
       if (tokens[i].type !== 'word') continue;
@@ -160,7 +168,23 @@ SRH.TextProcessor = (function () {
           cssClass += ' srh-norm';
         }
         span.className = cssClass;
-        span.textContent = token.value;
+
+        if (this.settings.boldStarts) {
+          var b = this.bionicCount(token.value.length, this.settings.startBoldRatio);
+          if (b > 0) {
+            var bold = document.createElement('b');
+            bold.className = 'srh-bio';
+            bold.textContent = token.value.slice(0, b);
+            span.appendChild(bold);
+            if (b < token.value.length) {
+              span.appendChild(document.createTextNode(token.value.slice(b)));
+            }
+          } else {
+            span.textContent = token.value;
+          }
+        } else {
+          span.textContent = token.value;
+        }
         frag.appendChild(span);
       } else {
         sentenceStart = this.tokenizer.endsSentence(token.value);

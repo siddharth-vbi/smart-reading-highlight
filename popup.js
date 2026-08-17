@@ -10,6 +10,7 @@
     fillerValue: $('fillerValue'),
     emphasizeImportant: $('emphasizeImportant'),
     boldImportant: $('boldImportant'),
+    boldStarts: $('boldStarts'),
     swatches: $('swatches'),
     colorPicker: $('colorPicker'),
     intensity: $('intensity'),
@@ -27,6 +28,7 @@
     els.fillerValue.textContent = Math.round(current.fillerOpacity * 100) + '%';
     els.emphasizeImportant.checked = current.emphasizeImportant;
     els.boldImportant.checked = current.boldImportant;
+    els.boldStarts.checked = current.boldStarts;
     els.colorPicker.value = current.highlightColor;
     document.body.classList.toggle('disabled', !current.enabled);
     markIntensity();
@@ -70,6 +72,9 @@
     });
     els.boldImportant.addEventListener('change', function () {
       save({ boldImportant: els.boldImportant.checked });
+    });
+    els.boldStarts.addEventListener('change', function () {
+      save({ boldStarts: els.boldStarts.checked });
     });
     els.colorPicker.addEventListener('input', function () {
       save({ highlightColor: els.colorPicker.value });

@@ -29,6 +29,8 @@
 
   function applySettings(next) {
     var wasEnabled = settings.enabled;
+    var needsReprocess = settings.boldStarts !== next.boldStarts ||
+      settings.startBoldRatio !== next.startBoldRatio;
     settings = SRH.sanitize(next);
     if (!processor) return;
     processor.setSettings(settings);
@@ -38,6 +40,9 @@
       scheduleProcess(true);
     } else if (!settings.enabled && wasEnabled) {
       processor.restoreAll();
+    } else if (settings.enabled && needsReprocess) {
+      processor.restoreAll();
+      scheduleProcess(true);
     }
   }
 

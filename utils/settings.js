@@ -19,9 +19,11 @@ var SRH = window.SRH || (window.SRH = {});
     fillerOpacity: 0.3,
     emphasizeImportant: true,
     boldImportant: true,
+    boldStarts: false,
+    startBoldRatio: 0.4,
     highlightColor: '#ffd54f',
     intensity: 'balanced',
-    version: 1
+    version: 2
   };
 
   SRH.INTENSITY_PRESETS = {
@@ -48,6 +50,8 @@ var SRH = window.SRH || (window.SRH = {});
     if (typeof raw.emphasizeRegular === 'boolean') s.emphasizeRegular = raw.emphasizeRegular;
     if (typeof raw.emphasizeImportant === 'boolean') s.emphasizeImportant = raw.emphasizeImportant;
     if (typeof raw.boldImportant === 'boolean') s.boldImportant = raw.boldImportant;
+    if (typeof raw.boldStarts === 'boolean') s.boldStarts = raw.boldStarts;
+    s.startBoldRatio = clamp(raw.startBoldRatio, 0.2, 0.6, s.startBoldRatio);
     s.normalOpacity = clamp(raw.normalOpacity, 0.2, 0.9, s.normalOpacity);
     s.fillerOpacity = clamp(raw.fillerOpacity, 0.1, 0.7, s.fillerOpacity);
     if (s.fillerOpacity > s.normalOpacity) s.fillerOpacity = s.normalOpacity;

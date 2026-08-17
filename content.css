@@ -21,6 +21,10 @@
   font-weight: 600;
 }
 
+.srh-w .srh-bio {
+  font-weight: 700;
+}
+
 .srh-w.srh-emph {
   background-color: var(--srh-highlight-bg);
   border-radius: 3px;
